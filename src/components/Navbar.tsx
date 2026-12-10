@@ -3,6 +3,7 @@ import { Menu, X } from 'lucide-react';
 
 interface NavbarProps {
   onStartOrder: () => void;
+  onOpenAdmin: () => void;
 }
 
 const NAV_LINKS = [
@@ -10,10 +11,9 @@ const NAV_LINKS = [
   { href: '#paket', label: 'Paket' },
   { href: '#pemesanan', label: 'Pesan Online' },
   { href: '#lacak', label: 'Lacak Pesanan' },
-  { href: '#rekomendasi', label: 'Rekomendasi' },
 ];
 
-export function Navbar({ onStartOrder }: NavbarProps) {
+export function Navbar({ onStartOrder, onOpenAdmin }: NavbarProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
 
   return (
@@ -39,6 +39,13 @@ export function Navbar({ onStartOrder }: NavbarProps) {
               {link.label}
             </a>
           ))}
+          <button
+            type="button"
+            onClick={onOpenAdmin}
+            className="hover:text-zinc-900 underline-offset-8 hover:underline transition-colors duration-150 whitespace-nowrap shrink-0 py-2 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#1B4332]"
+          >
+            Dashboard Admin
+          </button>
         </nav>
 
         <div className="flex items-center gap-3 shrink-0">
@@ -69,11 +76,21 @@ export function Navbar({ onStartOrder }: NavbarProps) {
               key={link.href}
               href={link.href}
               onClick={() => setMobileOpen(false)}
-              className="block py-2.5 text-sm font-medium text-zinc-700 hover:text-zinc-900 border-b border-zinc-100 last:border-b-0"
+              className="block py-2.5 text-sm font-medium text-zinc-700 hover:text-zinc-900 border-b border-zinc-100"
             >
               {link.label}
             </a>
           ))}
+          <button
+            type="button"
+            onClick={() => {
+              setMobileOpen(false);
+              onOpenAdmin();
+            }}
+            className="block w-full text-left py-2.5 text-sm font-medium text-zinc-700 hover:text-zinc-900 border-b border-zinc-100 cursor-pointer"
+          >
+            Dashboard Admin
+          </button>
           <button
             type="button"
             onClick={() => {

@@ -7,6 +7,7 @@ interface OrderTrackerProps {
   orders: WeddingOrder[];
   activeOrderCode: string | null;
   onAdvanceOrderStatus: (orderCode: string) => void;
+  onOpenOrderDetail: (orderCode: string) => void;
 }
 
 const ORDER_STAGES: OrderStatus[] = [
@@ -21,6 +22,7 @@ export function OrderTracker({
   orders,
   activeOrderCode,
   onAdvanceOrderStatus,
+  onOpenOrderDetail,
 }: OrderTrackerProps) {
   const [searchCode, setSearchCode] = useState(
     activeOrderCode || orders[0]?.orderCode || 'KK-2612-4081',
@@ -274,10 +276,14 @@ export function OrderTracker({
                 </div>
 
                 {/* Studio Simulation Action */}
-                <div className="pt-4 border-t border-zinc-200 flex flex-wrap items-center justify-between gap-4">
-                  <p className="text-xs text-zinc-500">
-                    Simulasi alur admin studio: uji transisi tahap pengerjaan pesanan ini.
-                  </p>
+                <div className="pt-4 border-t border-zinc-200 flex flex-wrap items-center justify-between gap-3">
+                  <button
+                    type="button"
+                    onClick={() => onOpenOrderDetail(matchedOrder.orderCode)}
+                    className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-medium text-zinc-800 bg-white border border-zinc-200 hover:bg-zinc-100 rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                  >
+                    Buka Detail Pesanan Lengkap
+                  </button>
                   {matchedOrder.status !== 'Aktif & Terbit' && (
                     <button
                       type="button"

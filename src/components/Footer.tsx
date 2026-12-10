@@ -1,4 +1,8 @@
-export function Footer() {
+interface FooterProps {
+  onOpenAdmin: () => void;
+}
+
+export function Footer({ onOpenAdmin }: FooterProps) {
   return (
     <footer className="bg-white py-12">
       <div className="max-w-7xl mx-auto px-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
@@ -25,6 +29,13 @@ export function Footer() {
           <a href="#rekomendasi" className="hover:text-zinc-900 transition-colors">
             Rekomendasi Fitur
           </a>
+          <button
+            type="button"
+            onClick={onOpenAdmin}
+            className="hover:text-zinc-900 transition-colors cursor-pointer"
+          >
+            Dashboard Admin
+          </button>
         </div>
 
         <p className="text-xs text-zinc-400">

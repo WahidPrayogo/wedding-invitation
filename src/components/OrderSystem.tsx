@@ -7,16 +7,22 @@ import {
   AlertCircle,
 } from 'lucide-react';
 import {
+  DEFAULT_STUDIO_SETTINGS,
   ORDER_ADDONS,
   PACKAGE_TIERS,
   PORTFOLIO_THEMES,
   formatRupiah,
 } from '../data/catalog';
-import type { PaymentMethod, WeddingOrder } from '../types/invitation';
+import type {
+  PaymentMethod,
+  StudioSettings,
+  WeddingOrder,
+} from '../types/invitation';
 
 interface OrderSystemProps {
   selectedThemeId: string;
   selectedPackageId: string;
+  studioSettings?: StudioSettings;
   onThemeChange: (id: string) => void;
   onPackageChange: (id: string) => void;
   onOrderCreated: (order: WeddingOrder) => void;
@@ -41,6 +47,7 @@ function sanitizeSlug(raw: string): string {
 export function OrderSystem({
   selectedThemeId,
   selectedPackageId,
+  studioSettings = DEFAULT_STUDIO_SETTINGS,
   onThemeChange,
   onPackageChange,
   onOrderCreated,
@@ -132,6 +139,7 @@ export function OrderSystem({
       orderCode,
       createdAt: new Date().toISOString(),
       status: 'Menunggu Pembayaran',
+      paymentStatus: 'Belum Bayar',
       themeId: selectedTheme.id,
       themeTitle: selectedTheme.title,
       packageId: selectedPackage.id,
@@ -154,6 +162,8 @@ export function OrderSystem({
       customerEmail: customerEmail.trim() || '-',
       paymentMethod,
       designNotes: designNotes.trim() || '-',
+      internalNotes: 'Pesanan masuk via form online.',
+      revisionCount: 0,
       totalAmount,
     };
 
@@ -291,9 +301,12 @@ export function OrderSystem({
                   Instruksi Pembayaran ({confirmedOrder.paymentMethod})
                 </p>
                 <div className="p-4 rounded-lg bg-zinc-50 border border-zinc-200 space-y-1.5">
-                  <p className="text-xs text-zinc-500">Rekening Studio KalaKasih</p>
+                  <p className="text-xs text-zinc-500">
+                    Rekening {studioSettings.studioName}
+                  </p>
                   <p className="font-mono text-base font-semibold text-zinc-900">
-                    BCA 8820 4419 20 · PT KalaKasih Karya Digital
+                    {studioSettings.bankName} {studioSettings.accountNumber} ·{' '}
+                    {studioSettings.accountHolder}
                   </p>
                   <p className="text-xs text-zinc-600 pt-1">
                     Total Tagihan:{' '}

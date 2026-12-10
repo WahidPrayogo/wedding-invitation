@@ -55,12 +55,18 @@ export type OrderStatus =
   | 'Revisi Klien'
   | 'Aktif & Terbit';
 
-export type PaymentMethod = 'Transfer Bank BCA / Mandiri' | 'QRIS Instan' | 'DP 50% (Pelunasan Setelah Revisi)';
+export type PaymentStatus = 'Belum Bayar' | 'DP 50% Diterima' | 'Lunas';
+
+export type PaymentMethod =
+  | 'Transfer Bank BCA / Mandiri'
+  | 'QRIS Instan'
+  | 'DP 50% (Pelunasan Setelah Revisi)';
 
 export interface WeddingOrder {
   orderCode: string;
   createdAt: string;
   status: OrderStatus;
+  paymentStatus?: PaymentStatus;
   themeId: string;
   themeTitle: string;
   packageId: string;
@@ -83,7 +89,30 @@ export interface WeddingOrder {
   customerEmail: string;
   paymentMethod: PaymentMethod;
   designNotes: string;
+  internalNotes?: string;
+  revisionCount?: number;
   totalAmount: number;
+}
+
+export interface GuestRsvpItem {
+  id: string;
+  orderCode: string;
+  name: string;
+  category: 'VIP' | 'Keluarga' | 'Reguler';
+  rsvpStatus: 'Hadir' | 'Berhalangan' | 'Menunggu';
+  guestCount: number;
+  wishMessage: string;
+  isApproved: boolean;
+  checkedIn: boolean;
+}
+
+export interface StudioSettings {
+  studioName: string;
+  adminWhatsapp: string;
+  bankName: string;
+  accountNumber: string;
+  accountHolder: string;
+  invoiceNote: string;
 }
 
 export type RecommendationScope = 'Semua' | 'Pengalaman Tamu' | 'Operasional Studio';
@@ -98,3 +127,4 @@ export interface RecommendedFeature {
   businessImpact: string;
   technicalChecklist: string[];
 }
+
