@@ -1,0 +1,8 @@
+{
+  "name": "KalaKasih — Studio Desain Undangan Digital Pernikahan",
+  "description": "Website penjualan jasa desain undangan digital pernikahan dengan galeri portofolio interaktif, sistem pemesanan online, pelacakan pesanan, dan rekomendasi fitur penting.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
